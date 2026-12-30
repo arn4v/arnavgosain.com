@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
       )
       .map((post) => ({
         title: post.data.title,
-        link: `/${post.slug}/`,
+        link: `/${post.id}/`,
         pubDate: new Date(post.data.publishedAt),
       })) satisfies RSSFeedItem[],
   });

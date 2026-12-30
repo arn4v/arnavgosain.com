@@ -12,7 +12,7 @@ const seoConfig = {
 const allPosts = (await getCollection("blog"))
   .map((x) => ({
     ...x.data,
-    slug: x.slug,
+    slug: x.id,
   }))
   .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
 

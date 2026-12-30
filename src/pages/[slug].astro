@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import { format } from "date-fns";
 import { baseUrl } from "~/constants";
 import Base from "~/layout/Base.astro";
@@ -8,7 +8,7 @@ import type { SeoProps } from "~/types";
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 }
@@ -18,21 +18,21 @@ const post = Astro.props;
 const publishedAt = new Date(post.data.publishedAt);
 const seoProps: SeoProps = {
   title: `${post.data.title} | Arnav Gosain`,
-  url: `${baseUrl}/${post.slug}`,
+  url: `${baseUrl}/${post.id}`,
   publishedAt: publishedAt.toISOString(),
   image:
     post?.data.banner ??
     `${baseUrl}/api/og?title=${encodeURIComponent(post.data.title)}`,
 };
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <Base
   seo={seoProps}
   breadcrumb={{
     Blog: "/blog",
-    [post.data.title]: `/${post.slug}`,
+    [post.data.title]: `/${post.id}`,
   }}
 >
   <article class="flex flex-col mt-4 space-y-6">
