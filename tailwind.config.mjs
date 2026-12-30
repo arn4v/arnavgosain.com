@@ -11,16 +11,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        inter: ["Inter", ...fontFamily.sans],
-        sans: ["Inter", ...fontFamily.sans],
-        serif: ['"Playfair Display"', ...fontFamily.serif],
-      },
-      backgroundColor: {
-        primary: "#F1F0E9",
+        inter: ['"IBM Plex Sans"', ...fontFamily.sans],
+        sans: ['"IBM Plex Sans"', ...fontFamily.sans],
+        serif: ['"IBM Plex Serif"', ...fontFamily.serif],
       },
       colors: {
         ...colors,
         radix: radixColors,
+        ink: "#F2F2F4",
+        secondary: "#8D8F98",
+        flow: "#AFC2E6",
+        "flow-end": "#C9B6EA",
       },
       borderColor: {
         ...colors,
@@ -30,18 +31,30 @@ export default {
       typography: (theme) => ({
         DEFAULT: {
           css: {
-            color: theme("colors.gray.700"),
+            "--tw-prose-body": "#C4C6CD",
+            "--tw-prose-headings": theme("colors.ink"),
+            "--tw-prose-lead": theme("colors.secondary"),
+            "--tw-prose-links": theme("colors.flow"),
+            "--tw-prose-bold": theme("colors.ink"),
+            "--tw-prose-counters": theme("colors.secondary"),
+            "--tw-prose-bullets": theme("colors.secondary"),
+            "--tw-prose-hr": "rgb(255 255 255 / 0.1)",
+            "--tw-prose-quotes": theme("colors.ink"),
+            "--tw-prose-quote-borders": "rgb(255 255 255 / 0.16)",
+            "--tw-prose-captions": theme("colors.secondary"),
+            "--tw-prose-code": theme("colors.flow"),
+            "--tw-prose-pre-code": theme("colors.ink"),
+            "--tw-prose-pre-bg": "rgb(255 255 255 / 0.06)",
+            "--tw-prose-th-borders": "rgb(255 255 255 / 0.16)",
+            "--tw-prose-td-borders": "rgb(255 255 255 / 0.07)",
             a: {
-              color: theme("colors.emerald.700"),
               "&:hover": {
-                color: theme("colors.emerald.600"),
+                color: theme("colors.flow-end"),
               },
-              code: { color: theme("colors.emerald.600") },
             },
             "h2,h3,h4": {
               "scroll-margin-top": spacing[32],
             },
-            code: { color: theme("colors.emerald.600") },
             "blockquote p:first-of-type::before": false,
             "blockquote p:last-of-type::after": false,
           },

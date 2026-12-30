@@ -9,7 +9,13 @@ div#__next {
   width: 100%;
 }
 
+html {
+  color-scheme: dark;
+  background: #111214;
+}
+
 body {
+  @apply text-ink;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -69,7 +75,7 @@ body {
 }
 
 .font-blog-title {
-  font-family: "DM Serif Text", "Georgia", serif;
+  font-family: theme("fontFamily.serif");
   font-optical-sizing: auto;
   font-style: normal;
 }

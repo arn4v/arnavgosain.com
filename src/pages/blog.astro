@@ -44,14 +44,14 @@ const data = allPosts.reduce(
                 const date = new Date(item.publishedAt);
                 return (
                   <div class="flex flex-col items-start w-full gap-1">
-                    <p class="text-sm text-radix-slateDark-slate9 font-medium">
+                    <p class="text-sm text-secondary font-medium">
                       <time datetime={date.toISOString()}>
                         {format(date, "do MMMM yyyy")}
                       </time>
                     </p>
                     <a
                       href={`/${item.slug}`}
-                      class="font-medium text-emerald-800 font-blog-title hover:underline"
+                      class="font-medium text-flow font-blog-title hover:underline"
                     >
                       {item.title}
                     </a>
